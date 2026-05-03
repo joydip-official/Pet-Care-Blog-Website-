@@ -1,0 +1,162 @@
+/* ============================================
+   PuppyCare — Responsive
+   Breakpoints: 1200 / 992 / 768 / 480
+   ============================================ */
+
+/* ===== Large desktop and below ===== */
+@media (max-width: 1200px) {
+  .picks-grid { grid-template-columns: repeat(4, 1fr); }
+  .card-promo { display: none; }
+}
+
+/* ===== Tablet landscape ===== */
+@media (max-width: 992px) {
+  .header-inner { height: 68px; }
+
+  .nav-toggle { display: inline-flex; }
+  .primary-nav { position: static; }
+  .nav-list {
+    position: absolute;
+    top: 68px; left: 0; right: 0;
+    background: #fff;
+    border-bottom: 1px solid var(--color-border);
+    flex-direction: column;
+    gap: 0;
+    padding: var(--sp-3) var(--sp-5);
+    transform: translateY(-10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity var(--t), transform var(--t);
+    box-shadow: var(--shadow-md);
+  }
+  .nav-list.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .nav-list li { width: 100%; }
+  .nav-link {
+    display: block;
+    padding: var(--sp-3) 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .nav-link.is-active::after { display: none; }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-6);
+  }
+  .hero-visual {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    gap: var(--sp-4);
+  }
+  .hero-card {
+    justify-self: center;
+    max-width: 320px;
+  }
+  .hero-arrow { display: none; }
+
+  .cat-bar { flex-wrap: wrap; justify-content: flex-start; }
+  .cat-sep, .cat-paw { display: none; }
+
+  .guides-grid { grid-template-columns: repeat(2, 1fr); }
+  .picks-grid  { grid-template-columns: repeat(3, 1fr); }
+  .articles-grid { grid-template-columns: repeat(2, 1fr); }
+
+  .compare-grid { grid-template-columns: 1fr; }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5);
+  }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-news  { grid-column: 1 / -1; }
+
+  .cta-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: var(--sp-5);
+  }
+  .cta-img--left, .cta-img--right { display: none; }
+  .cta-form { min-width: 0; width: 100%; }
+  .cta-copy p { margin: 0 auto; }
+}
+
+/* ===== Mobile ===== */
+@media (max-width: 768px) {
+  .section { padding: var(--sp-6) 0; }
+
+  .hero { padding: var(--sp-5) 0 var(--sp-7); }
+  .hero-title { font-size: clamp(2rem, 8vw, 2.6rem); }
+
+  .hero-card {
+    position: static;
+    width: 100%;
+    margin-top: var(--sp-4);
+  }
+  .hero-visual { min-height: auto; }
+  .hero-stage { max-width: 360px; }
+
+  .cat-bar {
+    flex-wrap: nowrap;
+    grid-auto-flow: column;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    justify-content: flex-start;
+  }
+  .cat-item { scroll-snap-align: start; min-width: 220px; }
+
+  .guides-grid,
+  .articles-grid,
+  .picks-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compare-cols {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .compare-dog { display: none; }
+  .compare-vs { margin: 0 auto; }
+
+  .check-list li { display: inline-block; text-align: left; }
+
+  .section-head { flex-wrap: wrap; }
+}
+
+/* ===== Small mobile ===== */
+@media (max-width: 480px) {
+  .container { padding: 0 var(--sp-4); }
+  .header-actions .btn { display: none; }
+
+  .hero-title { font-size: 2rem; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; }
+
+  .guides-grid,
+  .articles-grid,
+  .picks-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+
+  .cta-form {
+    grid-template-columns: 1fr;
+    border-radius: var(--r-lg);
+    padding: var(--sp-3);
+  }
+  .cta-form input { padding: 12px; border: 1px solid var(--color-border); border-radius: var(--r-md); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
